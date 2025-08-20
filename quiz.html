@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz: Asexual vs Sexual Reproduction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff4f9;
+      color: #333;
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d85f94;
+      font-size: 2.5em;
+    }
+
+    .question {
+      background: #ffeaf2;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+    }
+
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz: Asexual vs Sexual Reproduction</h1>
+
+  <div id="quiz"></div>
+
+  <script>
+    const questions = [
+      { q: "Which reproduction uses two parents?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which method produces clones?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which is more common in flowering plants that use pollen?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which reproduction allows for more variation?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which method do farmers use to make sure all plants are the same?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which can happen through cuttings or grafting?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which involves gametes like sperm and egg?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which is helpful for quickly reproducing many identical crops?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which takes more time and energy?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Why do farmers prefer cloning good plants?", a: "To ensure all crops have the same quality", o: ["To make seeds cheaper", "To ensure all crops have the same quality"] },
+      { q: "What trait can farmers clone in plants?", a: "Pest resistance", o: ["Random mutations", "Pest resistance"] },
+      { q: "Which lets farmers avoid pollination and still get crops?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Why is sexual reproduction riskier for farmers?", a: "It can lead to unpredictable traits", o: ["It grows slower", "It can lead to unpredictable traits"] }
+    ];
+
+    function createQuiz() {
+      const container = document.getElementById('quiz');
+      questions.sort(() => 0.5 - Math.random());
+      questions.forEach((item, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        const title = document.createElement('h3');
+        title.textContent = `Q${index + 1}: ${item.q}`;
+        qDiv.appendChild(title);
+
+        const optDiv = document.createElement('div');
+        optDiv.className = 'options';
+        item.o.forEach(opt => {
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = `q${index}`;
+          input.value = opt;
+          input.onclick = () => checkAnswer(input, item.a, feedback);
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(" " + opt));
+          optDiv.appendChild(label);
+        });
+
+        const feedback = document.createElement('div');
+        feedback.className = 'feedback';
+
+        qDiv.appendChild(optDiv);
+        qDiv.appendChild(feedback);
+        container.appendChild(qDiv);
+      });
+    }
+
+    function checkAnswer(input, correct, feedback) {
+      if (input.value === correct) {
+        feedback.textContent = "✅ Correct!";
+        feedback.style.color = "green";
+      } else {
+        feedback.textContent = "❌ Incorrect.";
+        feedback.style.color = "crimson";
+      }
+    }
+
+    createQuiz();
+  </script>
+</body>
+</html>

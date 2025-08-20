@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproduction Types</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-image: url('pink-background.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+      font-family: 'Raleway', sans-serif;
+      color: #895f4f;
+      padding: 20px;
+    }
+    .container {
+      max-width: 960px;
+      margin: auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      padding-bottom: 20px;
+    }
+    header {
+      background: #a46e55;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+    header h1 {
+      font-size: 2em;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 0.9em;
+    }
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #f7cece;
+      padding: 10px;
+      border-top: 3px solid #ffcbcb;
+      border-bottom: 3px solid #ddaaaa;
+    }
+    nav a {
+      color: #4b2e1f;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #fff9f1;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+    }
+    section {
+      padding: 20px;
+      border-bottom: 1px dashed #dcbfa4;
+    }
+    section h2 {
+      background: #e3c6a3;
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .display {
+      background: #fef9f4;
+      border: 1px solid #edd8c2;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 10px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+    .card img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    footer {
+      background: #f7e7ce;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.85em;
+    }
+    button {
+      background-color: #f8c8dc;
+      color: #5c1c35;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-family: 'Raleway', sans-serif;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background-color: #f2a9c4;
+    }
+
+    /* Flip Card Quiz */
+    .flip-container {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .card {
+      background-color: #ffeaea;
+      border: 1px solid #ffcece;
+      width: 160px;
+      height: 100px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      perspective: 1000px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: transform 0.6s;
+      position: relative;
+    }
+    .card .front,
+    .card .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card .back {
+      background-color: #ffd3d3;
+      transform: rotateY(180deg);
+    }
+    .card:hover {
+      transform: rotateY(180deg);
+    }
+
+    /* Vertical Photo Scroll */
+    .photo-strip {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 160px;
+      height: 100vh;
+      background: #fffefb;
+      overflow-y: auto;
+      padding: 10px;
+      box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 100;
+      transition: transform 0.3s ease-in-out;
+    }
+    .photo-strip.hidden {
+      transform: translateX(100%);
+    }
+    .photo-strip img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    /* Quiz Section (separated block) */
+    .quiz-section {
+      margin: 60px auto;
+      padding: 30px 20px;
+      max-width: 1000px;
+      background-color: #fffaf5;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+    .quiz-section h2 {
+      text-align: center;
+      font-size: 1.8em;
+      margin-bottom: 25px;
+      color: #904e4d;
+    }
+    .quiz-button {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .quiz-button button {
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #ffc0b9;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .quiz-button button:hover {
+      background-color: #ffa79f;
+    }
+
+    /* Toggle Button */
+    .toggle-btn {
+      position: fixed;
+      right: 170px;
+      top: 20px;
+      z-index: 200;
+      background: #ffc0cb;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🍓 Reproduction 🍓</h1>
+      <p>Sexual vs Asexual Reproduction, Why do farmers prefer asexual reproduction?</p>
+    </header>
+
+<nav></nav>
+
+    <section id="sexual">
+      <h2>What is Sexual Reproduction?</h2>
+      <div class="display">
+        <p>In sexual reproduction, there are two parents. The parents have sex organs. The sex organs. The sex organs make gametes. In male animals, the sex cells are called sperm. The sperm are made in sex organs called testes. In female animals, the sex cells are called eggs. The eggs are made in sex organs called ovaries. During sexual reproduction, the sperm and the egg join together. This is called fertilisation. A fertilized egg or zygote is produced. The fertilised egg or zygote is produced. The fertilized egg divides many times to form a ball of cells. Soon it will grow into an embryo. Eventually, it develops into a separate individual.</p>
+      </div>
+    </section>
+
+    <section id="asexual">
+      <h2>What is Asexual Reproduction?</h2>
+      <div class="display">
+        <p>In asexual reproduction, gametes are not needed in the process, and there is also no fertilisation. Also, all the offspring are identical to the parent and have exactly the same genes. This is why they are called clones.</p>
+      </div>
+    </section>
+
+    <section id="difference">
+      <h2>Sexual vs Asexual Reproduction</h2>
+      <div class="display">
+        <p>Sexual reproduction creates genetic variation using two parents, while asexual reproduction uses only one parent and results in identical offspring.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How Asexual Reproduction Helps Farmers</h2>
+      <div class="display">
+        <p>Farmers can select plants with desirable traits like better flavor, pest resistance, or faster growth, and clone them asexually for consistent quality across crops.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to Choose High-Quality Plants</h2>
+      <div class="display">
+        <p>Farmers inspect plant size, yield, resistance, and health, then reproduce the best ones using asexual methods to maintain those traits.</p>
+      </div>
+    </section>
+
+    <footer>
+      🍞 Biology Academic Prompt
+    </footer>
+  </div>
+
+  <!-- Quiz Section separated -->
+  <section class="quiz-section">
+    <h2>🧠 Test Yourself: Sexual or Asexual?</h2>
+    <div class="flip-container">
+      <div class="card">
+        <div class="front">Used by strawberries?</div>
+        <div class="back">Asexual 🍓</div>
+      </div>
+      <div class="card">
+        <div class="front">Involves two parents?</div>
+        <div class="back">Sexual 👨‍👩‍👧</div>
+      </div>
+      <div class="card">
+        <div class="front">Produces clones?</div>
+        <div class="back">Asexual 🌱</div>
+      </div>
+    </div>
+    <div class="quiz-button">
+      <a href="quiz.html">
+        <button>🎯 Take the Reproduction Quiz!</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- Toggle Button -->
+  <button class="toggle-btn" onclick="toggleStrip()">📸 Photos</button>
+
+  <!-- Photo Strip (right side) -->
+  <section class="photo-strip" id="photoStrip">
+    <img src="" alt="Photo 1">
+    <img src="https://www.nature.com/subjects/asexual-reproduction/nature-figures/biotechplant-01.jpg" alt="Photo 2">
+    <img src="https://education.nationalgeographic.org/resource/sexual-reproduction/" alt="Photo 3">
+    <img src="https://learn.genetics.utah.edu/content/basics/reproduction/img/reproductiontypes.png" alt="Photo 4">
+    <img src="https://cdn.britannica.com/37/102237-050-FB9A40D2/Grafting-plants.jpg" alt="Photo 5">
+    <img src="https://www.rhs.org.uk/getmedia/6b7f40ff-f01d-4a1b-9351-6be62d89c40e/inspect-crops" alt="Photo 6">
+  </section>
+
+  <script>
+    function toggleStrip() {
+      document.getElementById("photoStrip").classList.toggle("hidden");
+    }
+  </script>
+
+</body>
+</html>
